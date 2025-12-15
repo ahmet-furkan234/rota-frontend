@@ -1,0 +1,55 @@
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Rr]eleases/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Xx]64/
+[Xx]86/
+[Bb]ld/
+[Bb]uild[Ll]og.*
+artifacts/
+
+# IDE caches
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.iml
+
+# Logs and diagnostics
+*.log
+logs/
+*.svclog
+
+# ASP.NET / front-end tooling
+node_modules/
+dist/
+wwwroot/lib/
+*.npmrc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Environment overrides and secrets
+.env
+.env.*
+appsettings.*.local.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

@@ -1,0 +1,364 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Route Planner Dashboard</title>
+    <!-- Google Fonts: Space Grotesk -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#07b6d5",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2023",
+                        "slate-900": "#0f172a",
+                        "slate-800": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(7, 182, 213, 0.4);
+            transition: box-shadow 0.3s ease, transform 0.2s ease;
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 30px rgba(7, 182, 213, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-[#0f172a] text-slate-900 dark:text-white min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-white">
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-solid border-slate-200 dark:border-[#1e293b] bg-white/90 dark:bg-[#0f172a]/95 backdrop-blur-sm px-6 py-4 lg:px-10">
+    <div class="flex items-center gap-4 text-slate-900 dark:text-white">
+        <a href="/" class="flex items-center justify-center size-10 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1e293b] transition-colors text-slate-500 dark:text-slate-400" aria-label="Ana sayfaya dön">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">map</span>
+            <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">Rastgele Yerler</h2>
+        </div>
+    </div>
+    <div class="flex items-center gap-3">
+        <button class="hidden sm:flex size-10 items-center justify-center rounded-full bg-slate-100 dark:bg-[#1e293b] text-slate-500 dark:text-slate-400">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="size-10 rounded-full bg-slate-200 dark:bg-[#1e293b] overflow-hidden border border-slate-300 dark:border-slate-700">
+            <img alt="User Profile" class="w-full h-full object-cover" data-alt="User avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0o0E3APTi5NLPjjt3WRWPKiiLdNd0TS3zcu242MwheYauoAx6bYCUyduPYs8u26_yUH-FGC7iYTTJawg7QewBj8bOgzehUDetTbYP4kY6Pq6B-wxk1PXayZ_nYso_RlnzXHpSJjFXLUeYg_R9TrMMcM0C-5r6TrI_8bS-bSEpBKaQ1RD4n0vXlsq7HaNOKX04SbhSxx6eBtyc6P56443Y6f14QG5ld_Hp1BUdF-3WxINO2txWmz7M8drQ1TgY-39wnRgMaiwbfI_3" />
+        </div>
+    </div>
+    </header>
+
+<main class="flex-1 flex flex-col w-full max-w-[1440px] mx-auto px-4 md:px-10 py-6 md:py-8 gap-8">
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-24" id="destinationGrid">
+        <div class="col-span-full flex flex-col items-center justify-center gap-3 text-slate-400 bg-[#1e293b] border border-dashed border-slate-700/60 rounded-xl py-10">
+            <span class="material-symbols-outlined text-4xl text-slate-500">travel_explore</span>
+            <p class="text-center text-sm md:text-base">Lütfen bekleyin, yerler yükleniyor...</p>
+        </div>
+    </div>
+</main>
+
+<div class="fixed bottom-0 left-0 right-0 p-6 flex justify-center z-40 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/90 to-transparent pointer-events-none">
+    <button id="startRouteBtn" class="pointer-events-auto glow-effect flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-10 bg-primary hover:bg-[#07b6d5] text-white gap-3 text-lg font-bold leading-normal tracking-[0.015em]">
+        <span>Start Route</span>
+        <span class="text-xl">🚀</span>
+    </button>
+</div>
+
+<!-- Custom Modal -->
+<div id="customModal" class="fixed inset-0 z-[100] hidden">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0" id="modalBackdrop"></div>
+    
+    <!-- Modal Content -->
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-6 max-w-md w-full shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modalPanel">
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-4">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary">
+                    <span class="material-symbols-outlined text-2xl" id="modalIcon">info</span>
+                </div>
+                <h3 class="text-xl font-bold text-white tracking-tight" id="modalTitle">Mesaj</h3>
+            </div>
+            
+            <!-- Body -->
+            <div class="text-slate-300 text-sm leading-relaxed mb-6 whitespace-pre-line" id="modalMessage">
+                <!-- Message content -->
+            </div>
+
+            <!-- Footer -->
+            <div class="flex justify-end gap-3">
+                <button id="modalCloseBtn" class="px-5 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium transition-colors">
+                    Kapat
+                </button>
+                <a id="modalActionBtn" href="#" target="_blank" class="hidden px-5 py-2.5 rounded-lg bg-primary hover:bg-cyan-500 text-white text-sm font-bold transition-all shadow-lg shadow-cyan-900/20">
+                    Haritada Aç
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Global Loader -->
+<div id="globalLoader" class="fixed inset-0 z-[200] hidden bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center transition-all opacity-0">
+    <div class="relative flex items-center justify-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-4 border-slate-700 border-t-primary"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-2xl animate-pulse">map</span>
+        </div>
+    </div>
+    <p class="mt-4 text-white font-medium tracking-wide animate-pulse">İşlem yapılıyor...</p>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const API_BASE = 'http://localhost:3000/api';
+
+        const startRouteBtn = document.getElementById('startRouteBtn');
+        const destinationGrid = document.getElementById('destinationGrid');
+        const globalLoader = document.getElementById('globalLoader');
+
+        // Modal Elements
+        const modal = document.getElementById('customModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalPanel = document.getElementById('modalPanel');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const modalActionBtn = document.getElementById('modalActionBtn');
+
+        let places = [];
+        const selectedIds = new Set();
+
+        // Loader Function
+        const toggleLoader = (show) => {
+            if (show) {
+                globalLoader.classList.remove('hidden');
+                setTimeout(() => {
+                    globalLoader.classList.remove('opacity-0');
+                    globalLoader.classList.add('opacity-100');
+                }, 10);
+            } else {
+                globalLoader.classList.remove('opacity-100');
+                globalLoader.classList.add('opacity-0');
+                setTimeout(() => {
+                    globalLoader.classList.add('hidden');
+                }, 300);
+            }
+        };
+
+        // Modal Functions
+        const showModal = (title, message, type = 'info', actionUrl = null) => {
+            modalTitle.textContent = title;
+            modalMessage.innerHTML = message; // Using innerHTML to allow links if needed
+            
+            // Icon & Color setup
+            if (type === 'error') {
+                modalIcon.textContent = 'warning';
+                modalIcon.parentElement.className = 'flex items-center justify-center w-10 h-10 rounded-full bg-rose-500/10 text-rose-500';
+            } else if (type === 'success') {
+                modalIcon.textContent = 'check_circle';
+                modalIcon.parentElement.className = 'flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-500';
+            } else {
+                modalIcon.textContent = 'info';
+                modalIcon.parentElement.className = 'flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary';
+            }
+
+            // Action Button
+            if (actionUrl) {
+                modalActionBtn.href = actionUrl;
+                modalActionBtn.classList.remove('hidden');
+                modalCloseBtn.classList.add('hidden'); 
+                modalCloseBtn.classList.remove('hidden'); // Keep close button available
+            } else {
+                modalActionBtn.classList.add('hidden');
+                modalCloseBtn.classList.remove('hidden');
+            }
+
+            // Show logic with animation classes
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95', 'opacity-0');
+                modalPanel.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            modalBackdrop.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100', 'opacity-100');
+            modalPanel.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); 
+        };
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+
+        const setGridContent = (html) => {
+            destinationGrid.innerHTML = html;
+        };
+
+        const renderPlaces = (list) => {
+            if (!list.length) {
+                setGridContent(`<div class="col-span-full text-center text-slate-400 bg-[#1e293b] border border-dashed border-slate-700/60 rounded-xl py-10">Herhangi bir sonuç yok.</div>`);
+                return;
+            }
+
+            const cards = list.map((place, index) => {
+                const checked = selectedIds.has(place.id) ? 'checked' : '';
+                return `
+                <div class="group flex flex-col bg-[#1e293b] rounded-xl overflow-hidden border border-slate-700/50 hover:border-slate-600 transition-all hover:shadow-xl hover:shadow-black/20 hover:-translate-y-1">
+                    <div class="relative h-48 w-full overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b] to-transparent opacity-60 z-10"></div>
+                        <img alt="${place.name}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" src="${place.imageUrl || 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80'}" />
+                        <div class="absolute top-3 right-3 z-20">
+                            <div class="bg-black/40 backdrop-blur-md rounded-md px-2 py-1 text-xs font-bold text-white border border-white/10">#${index + 1}</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col flex-1 p-5 gap-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="text-white text-lg font-bold leading-tight">${place.name}</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm font-normal leading-relaxed line-clamp-2">${place.description || ''}</p>
+                        <div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-700/50">
+                            <span class="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded">Lat: ${place.location.latitude.toFixed(4)}, Lng: ${place.location.longitude.toFixed(4)}</span>
+                            <label class="flex items-center cursor-pointer group/check">
+                                <input data-id="${place.id}" class="peer sr-only place-checkbox" type="checkbox" ${checked} />
+                                <div class="h-6 w-6 rounded border-2 border-slate-500 bg-transparent transition-all peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            setGridContent(cards);
+
+            destinationGrid.querySelectorAll('.place-checkbox').forEach((input) => {
+                input.addEventListener('change', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    if (e.target.checked) selectedIds.add(id);
+                    else selectedIds.delete(id);
+                });
+            });
+        };
+
+        const getUserLocation = () => {
+            return new Promise((resolve) => {
+                if (!navigator.geolocation) {
+                    return resolve({ lat: 41.0082, lng: 28.9784 });
+                }
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+                    () => resolve({ lat: 41.0082, lng: 28.9784 })
+                );
+            });
+        };
+
+        const fetchPlaces = async () => {
+            const count = 12;
+            
+            toggleLoader(true);
+            try {
+                const res = await fetch(`${API_BASE}/places/random?count=${count}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                places = data;
+                selectedIds.clear();
+                renderPlaces(data);
+            } catch (err) {
+                setGridContent(`<div class="col-span-full text-center text-red-400 bg-[#1e293b] border border-dashed border-red-600/60 rounded-xl py-10">Backend erişim hatası: ${err.message}</div>`);
+                console.error(err);
+                showModal('Hata', `Backend erişim hatası:\n${err.message}`, 'error');
+            } finally {
+                toggleLoader(false);
+            }
+        };
+
+        const startRoute = async () => {
+            if (!places.length || !selectedIds.size) {
+                showModal('Uyarı', 'Lütfen listeden en az bir yer seçin.', 'error');
+                return;
+            }
+            
+            toggleLoader(true); // Show loader immediately
+            
+            try {
+                // Get location after showing loader
+                const placeIds = Array.from(selectedIds);
+                const userLocation = await getUserLocation();
+                
+                const res = await fetch(`${API_BASE}/routexl/optimize`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        placeIds,
+                        userLat: userLocation.lat,
+                        userLng: userLocation.lng,
+                    }),
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const result = await res.json();
+                const names = (result.route || []).map((s, i) => `<b>${i + 1}.</b> ${s.name}`).join('<br>');
+                
+                showModal(
+                    'Rota Hazır! 🚀', 
+                    `Rota başarıyla optimize edildi.<br><br>${names}`, 
+                    'success',
+                    result.googleMapsUrl
+                );
+            } catch (err) {
+                console.error(err);
+                showModal('Hata', `Rota oluşturulamadı:\n${err.message}`, 'error');
+            } finally {
+                toggleLoader(false);
+            }
+        };
+
+        startRouteBtn?.addEventListener('click', startRoute);
+        fetchPlaces();
+    });
+</script>
+</body>
+</html>
